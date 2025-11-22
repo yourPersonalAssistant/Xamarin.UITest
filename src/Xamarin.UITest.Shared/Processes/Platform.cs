@@ -34,9 +34,7 @@ namespace Xamarin.UITest.Shared.Processes
         bool? _isOSX;
         bool? _isWindows;
 
-#if NET6_0_OR_GREATER
         [SupportedOSPlatformGuard("windows")]
-#endif
         public bool IsWindows
         {
             get

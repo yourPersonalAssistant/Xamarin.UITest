@@ -39,9 +39,7 @@ namespace Xamarin.UITest.Shared.Dependencies
             }
         }
 
-#if NET6_0_OR_GREATER
         [SupportedOSPlatform("windows")]
-#endif
         string ReadAndroidSdkKey(string prefix)
         {
             var androidSdkSubKey = Registry.LocalMachine.OpenSubKey(prefix + @"\Android SDK Tools");
@@ -54,9 +52,7 @@ namespace Xamarin.UITest.Shared.Dependencies
             return androidSdkSubKey.GetValue("Path") as string;
         }
 
-#if NET6_0_OR_GREATER
         [SupportedOSPlatform("windows")]
-#endif
         string ReadJdkKey(string prefix)
         {
             var jdkSubKey = Registry.LocalMachine.OpenSubKey(prefix + @"\JavaSoft\Java Development Kit");

@@ -67,28 +67,12 @@ namespace Xamarin.UITest.Repl
             Directory.CreateDirectory(unzipPath);
             UnzipRepl(unzipPath);
 
-            var replFileInfo = new FileInfo(Path.Combine(unzipPath,
-#if NET6_0_OR_GREATER
-                "Xamarin.UITest.Repl.Console.dll"
-#else
-                "Xamarin.UITest.Repl.Console.exe"
-#endif
-            ));
+            var replFileInfo = new FileInfo(Path.Combine(unzipPath, "Xamarin.UITest.Repl.Console.dll"));
 
 
 #if DEBUG
             var potentialReplLocations = new List<string>
             {
-                // Adding .exe.
-                $"../../../Xamarin.UITest.Repl.Console/bin/Debug/net462/Xamarin.UITest.Repl.Console.exe",
-                $"../../../../Xamarin.UITest.Repl.Console/bin/Debug/net462/Xamarin.UITest.Repl.Console.exe",
-                $"../../../../../Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net462/Xamarin.UITest.Repl.Console.exe",
-
-                // Adding .dll for .NET 6.
-                $"../../../Xamarin.UITest.Repl.Console/bin/Debug/net6.0/Xamarin.UITest.Repl.Console.dll",
-                $"../../../../Xamarin.UITest.Repl.Console/bin/Debug/net6.0/Xamarin.UITest.Repl.Console.dll",
-                $"../../../../../Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net6.0/Xamarin.UITest.Repl.Console.dll",
-
                 // Adding .dll for .NET 8.
                 $"../../../Xamarin.UITest.Repl.Console/bin/Debug/net8.0/Xamarin.UITest.Repl.Console.dll",
                 $"../../../../Xamarin.UITest.Repl.Console/bin/Debug/net8.0/Xamarin.UITest.Repl.Console.dll",
@@ -97,14 +81,6 @@ namespace Xamarin.UITest.Repl
 
             if (!Environment.GetEnvironmentVariable("HOME").IsNullOrWhiteSpace())
             {
-                // Adding .exe.
-                potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"dev/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net462/Xamarin.UITest.Repl.Console.exe"));
-                potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"src/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net462/Xamarin.UITest.Repl.Console.exe"));
-
-                // Adding .dll for .NET 6.
-                potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"dev/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net6.0/Xamarin.UITest.Repl.Console.dll"));
-                potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"src/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net6.0/Xamarin.UITest.Repl.Console.dll"));
-
                 // Adding .dll for .NET 8.
                 potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"dev/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net8.0/Xamarin.UITest.Repl.Console.dll"));
                 potentialReplLocations.Add(Path.Combine(Environment.GetEnvironmentVariable("HOME"), $"src/Xamarin.UITest/src/Xamarin.UITest.Repl.Console/bin/Debug/net8.0/Xamarin.UITest.Repl.Console.dll"));
@@ -172,11 +148,7 @@ namespace Xamarin.UITest.Repl
         string BuildAppleScript(FileInfo extractedReplFileInfo, string replArguments)
         {
             var appleScript = _resourceLoader.GetEmbeddedResourceString(Assembly.GetExecutingAssembly(), "StartRepl.AppleScript");
-#if NET6_0_OR_GREATER
             var startReplScript = "/usr/local/share/dotnet/dotnet " + String.Format("\"{0}\" {1}", extractedReplFileInfo.FullName, replArguments);
-#else
-            var startReplScript = "/Library/Frameworks/Mono.framework/Commands/mono " + String.Format("\"{0}\" {1}", extractedReplFileInfo.FullName, replArguments);
-#endif
             startReplScript = startReplScript.Replace("\"", "\\\"");
 
             appleScript = appleScript.Replace("###START-REPL-SCRIPT###", startReplScript);

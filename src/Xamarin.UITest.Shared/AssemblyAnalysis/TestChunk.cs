@@ -75,17 +75,7 @@ namespace Xamarin.UITest.Shared.AssemblyAnalysis
 
         public override int GetHashCode()
         {
-#if NET6_0_OR_GREATER
             return HashCode.Combine(AssemblyFileName, TestTarget, ExcludeReason);
-#else
-            unchecked
-            {
-                var hashCode = (AssemblyFileName != null ? AssemblyFileName.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (TestTarget != null ? TestTarget.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (ExcludeReason != null ? ExcludeReason.GetHashCode() : 0);
-                return hashCode;
-            }
-#endif
         }
 
         public static bool operator ==(TestChunk left, TestChunk right)
